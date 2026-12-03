@@ -151,7 +151,7 @@ func (u *UserAgent) parseBrowserVersion(ua string) {
 	// Android vendor decided to put there.
 	case BrowserChrome, BrowserFacebook, BrowserInstagram, BrowserWeChat, BrowserTikTok,
 		BrowserSnapchat, BrowserLine, BrowserVivaldi, BrowserWhale, BrowserMIUI,
-		BrowserHuawei, BrowserDuckDuckGo:
+		BrowserHuawei, BrowserDuckDuckGo, BrowserUCBrowser, BrowserYandex, BrowserQQ:
 
 	default:
 		// if there is a 'version/#' attribute with numeric version, use it

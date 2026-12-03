@@ -1626,3 +1626,26 @@ func assertNames(t *testing.T, typeName, prefix string, final int, str func(int)
 		}
 	}
 }
+
+// UC Browser, Yandex Browser and QQ Browser on Android state the stock
+// Android "Version/4.0" token ahead of their own, which must win.
+func TestOwnVersionOverVersionToken(t *testing.T) {
+	tests := []struct {
+		ua   string
+		name BrowserName
+		want Version
+	}{
+		{"Mozilla/5.0 (Linux; U; Android 9; en-US; SM-G960F Build/PPR1.180610.011) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/57.0.2987.108 UCBrowser/12.13.0.1207 Mobile Safari/537.36",
+			BrowserUCBrowser, Version{12, 13, 0}},
+		{"Mozilla/5.0 (Linux; Android 8.0.0; SM-G950F) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/67.0.3396.87 YaBrowser/18.9.0.3 Mobile Safari/537.36",
+			BrowserYandex, Version{18, 9, 0}},
+		{"Mozilla/5.0 (Linux; U; Android 4.4.2; zh-cn; HUAWEI MT7-TL00 Build/HuaweiMT7-TL00) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 MQQBrowser/5.4 Mobile Safari/533.1",
+			BrowserQQ, Version{5, 4, 0}},
+	}
+	for _, tc := range tests {
+		got := Parse(tc.ua)
+		if got.Browser.Name != tc.name || got.Browser.Version != tc.want {
+			t.Errorf("%q: got %v %v, want %v %v", tc.ua, got.Browser.Name, got.Browser.Version, tc.name, tc.want)
+		}
+	}
+}
